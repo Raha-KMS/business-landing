@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>Машина</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    min-height: 100vh;
+    overflow: hidden;
+    background: linear-gradient(#87ceeb 0%, #87ceeb 65%, #4caf50 65%, #4caf50 100%);
+    position: relative;
+  }
+
+  /* Солнце */
+  body::before {
+    content: "";
+    position: absolute;
+    top: 40px;
+    right: 120px;
+    width: 70px;
+    height: 70px;
+    border-radius: 50%;
+    background: radial-gradient(#fff59d, #ffc107);
+    box-shadow: 0 0 40px #ffc107;
+  }
+
+  /* Дорога */
+  body::after {
+    content: "";
+    position: absolute;
+    bottom: 90px;
+    left: 0;
+    width: 100%;
+    height: 8px;
+    background: repeating-linear-gradient(
+      90deg,
+      #fff 0 30px,
+      transparent 30px 60px
+    );
+  }
+
+  .mashina {
+    position: absolute;
+    bottom: 100px;
+    left: 0;
+    width: 200px;
+    height: 80px;
+    animation: poehali 2.5s ease-out forwards;
+  }
+
+  @keyframes poehali {
+    from { left: -200px; }
+    to   { left: calc(100vw - 250px); } /* 200px ширина + 50px отступ */
+  }
+
+  /* Кузов */
+  .mashina::before {
+    content: "";
+    position: absolute;
+    bottom: 15px;
+    left: 0;
+    width: 200px;
+    height: 45px;
+    background: #e53935;
+    border-radius: 20px 30px 10px 10px;
+    box-shadow: inset -20px -10px 0 rgba(0,0,0,.15);
+  }
+
+  /* Крыша */
+  .mashina::after {
+    content: "";
+    position: absolute;
+    bottom: 55px;
+    left: 45px;
+    width: 110px;
+    height: 35px;
+    background: #e53935;
+    border-radius: 25px 35px 0 0;
+    box-shadow: inset -15px -10px 0 rgba(0,0,0,.15);
+  }
+
+  /* Окна */
+  .okno {
+    position: absolute;
+    bottom: 57px;
+    left: 55px;
+    width: 45px;
+    height: 25px;
+    background: #b3e5fc;
+    border-radius: 8px 0 0 0;
+    border: 2px solid #c62828;
+    box-shadow: 55px 0 0 0 #b3e5fc, 55px 0 0 2px #c62828;
+  }
+
+  /* Колёса */
+  .koleso {
+    position: absolute;
+    bottom: 0;
+    left: 30px;
+    width: 40px;
+    height: 40px;
+    background: radial-gradient(circle, #bbb 0 8px, #333 9px 100%);
+    border-radius: 50%;
+    box-shadow: 100px 0 0 0 #333,
+                100px 0 0 8px #bbb;
+    animation: krutim 2.5s ease-out forwards;
+  }
+
+  @keyframes krutim {
+    from { transform: rotate(0); }
+    to   { transform: rotate(720deg); }
+  }
+</style>
+</head>
+<body>
+  <div class="mashina">
+    <div class="okno"></div>
+    <div class="koleso"></div>
+  </div>
+</body>
+</html>
